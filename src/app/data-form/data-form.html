@@ -1,0 +1,29 @@
+<div class="container">
+    <form (ngSubmit)="addUser()" #userForm="ngForm">
+        <input type="text" [(ngModel)]="name" name="name" placeholder="Enter Name" required />
+        <input type="email" [(ngModel)]="email" name="email" placeholder="Enter Email" required />
+        <input type="number" [(ngModel)]="age" name="age" placeholder="Enter Age" required />
+        <button type="submit">Add Data</button>
+    </form>
+
+    <table *ngIf="users.length > 0">
+        <thead>
+            <tr>
+                <th>S.No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let user of users; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>{{ user.name }}</td>
+                <td>{{ user.email }}</td>
+                <td>{{ user.age }}</td>
+                <td><button (click)="deleteUser(i)">Delete</button></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
